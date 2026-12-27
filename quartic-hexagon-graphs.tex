@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{microtype}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\egr}{\operatorname{egr}}
+\title{Quartic graphs with two or three hexagons through each edge}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct connected quartic graphs of girth six on $66$ and $56$ vertices with respectively two and three hexagons through each edge. In the first case every order at least $66$ divisible by three occurs, and in the second case every positive multiple of $56$ occurs. We certify the constructions by counting short nonbacktracking walks.
+\end{abstract}
+
+\section{Introduction}\label{sec:s0}
+\leavevmode\phantomsection\label{def:d1}An $\egr(n,k,g,\lambda)$ graph is a finite simple undirected graph
+on $n$ vertices, regular of degree $k$, with girth $g$ and exactly
+$\lambda$ distinct cycles of length $g$ through every edge.
+Cycles are unoriented, with no distinguished starting vertex.
+\leavevmode\phantomsection\label{def:d2}Write $n(k,g,\lambda)$ for the least such order.
+For $(k,g,\lambda)=(4,6,2)$, Goedgebeur and Jooken
+\cite[Table~2]{GJ} give bounds $51$ and $96$.
+Exoo et al.\ \cite[Appendix~A, Table~4]{E} give the upper bound $69$.
+
+For three hexagons per edge the corresponding upper bounds were $60$ and $57$, respectively. The latter condition implies six hexagons per vertex, for which Jajcay et al.~\cite[Table~2(b)]{JJP} give a lower bound of $46$.
+
+The question in both cases is to minimize the order. Goedgebeur and Jooken~\cite[p.~2]{GJ} define the parameter using
+\lq\lq the smallest integer $v$ such that an $\egr(v,k,g,\lambda)$ graph exists\rq\rq.
+Our bounds are
+\[
+ 51\le n(4,6,2)\le66,\qquad 47\le n(4,6,3)\le56 .
+\]
+The constructions use cyclic coordinates. A pair of paths of length three with the same endpoints records a hexagon once shorter cycles have been excluded. For two hexagons per edge we exhibit enough cycles to exhaust all pairs. For three we determine the opposite vertices directly from the path counts.
+
+\section{Two hexagons per edge}\label{sec:s1301}
+\begin{theorem}
+There exists a connected $\egr(66,4,6,2)$ graph.
+In particular, $51\le n(4,6,2)\le 66$.
+\end{theorem}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:d3}For each $X\in\{A,B,C,D,E,F\}$ and $i\in\Z/11\Z$ take a vertex
+$X_i$. \phantomsection\label{def:d4}An entry $XY:s$ in the following array gives all eleven
+edges $X_iY_{i+s}$.
+\[
+\begin{array}{rrrrrr}
+ AB:0&AD:0&AE:0&AF:0&BC:0&BC:1\\
+ BF:-3&CD:1&CF:4&DE:2&DF:1&EE:5
+\end{array}
+\]
+There are no loops. The two $BC$ entries are disjoint, and $5$
+and $-5$ are distinct modulo $11$, so the $EE$ entry gives eleven
+different edges. Each vertex has degree four, counting both $E$
+neighbours of $E_i$. The $BC$ edges connect $B_i$ to $B_{i+1}$
+via $C_{i+1}$, and the other classes all meet this component.
+
+Consider the following cyclic lists and all their translates,
+where translation adds the same residue to every subscript.
+\[
+\begin{array}{rrrrrr}
+ A_0 & B_0 & C_0 & B_{-1} & C_{-1} & D_0\\
+ A_0 & B_0 & F_{-3} & C_4 & B_3 & F_0\\
+ A_0 & D_0 & F_1 & C_{-3} & D_{-2} & E_0\\
+ A_0 & E_0 & E_{-5} & E_1 & D_{-1} & F_0
+\end{array}
+\]
+Each row has six distinct vertices and obeys the edge rule, including
+the closing edge. Each has a unique $A$ vertex, and the unordered
+pairs of its neighbours there are different across rows.
+Thus these are $44$ distinct hexagons. Reading the rows cyclically
+uses each of the twelve entries of the edge array exactly twice,
+allowing either direction. Translating any one occurrence covers its
+eleven edges once each. Hence each edge already belongs to two
+of the displayed hexagons.
+
+To exclude every other cycle of length at most six, count unordered
+pairs of distinct nonbacktracking walks from the same vertex to
+the same endpoint, each of length at most three. A walk is
+nonbacktracking if it never immediately reverses an edge.
+Include walks of length zero. \phantomsection\label{def:d5}In $R=\Z[t]/(t^{11}-1)$ let $M_{XY}$
+be the sum of $t^s$ over neighbours $Y_s$ of $X_0$. Thus
+\[
+M=\begin{pmatrix}
+0&1&0&1&1&1\\
+1&0&1+t&0&0&t^{-3}\\
+0&1+t^{-1}&0&t&0&t^4\\
+1&0&t^{-1}&0&t^2&t\\
+1&0&0&t^{-2}&t^5+t^{-5}&0\\
+1&t^3&t^{-4}&t^{-1}&0&0
+\end{pmatrix}.
+\]
+\leavevmode\phantomsection\label{def:d6}Multiplication adds displacements, so $M^j$ counts walks of length $j$.
+\leavevmode\phantomsection\label{def:d7}For length two the immediate reversals contribute $4I$, where $I$
+is the identity matrix. For length three, reversing at the first or
+second opportunity contributes $4M$ each, with intersection $M$.
+\leavevmode\phantomsection\label{def:d8}The required walk matrix is therefore
+\[
+ P=I+M+(M^2-4I)+(M^3-7M)=M^3+M^2-6M-3I.
+\]
+
+For completeness the table gives the coefficients of $P$ in degrees
+$0$ to $10$. \phantomsection\label{def:d9}In each entry $U/V$, the characters in $U$ give the
+residues with coefficient zero, those in $V$ give the residues with
+coefficient two, and all others have coefficient one.
+The character $\mathtt{x}$ denotes $10$, and a dash denotes the empty set.
+Reversing walks negates residues for the transposed entry.
+\[
+\begin{array}{c|cccccc}
+ & A&B&C&D&E&F\\ \hline
+ A &\mathtt{47/{-}} &\mathtt{258/x}&\mathtt{256/48}&\mathtt{56/{-}}&\mathtt{349/1}&\mathtt{2679/{-}}\\
+ B & &\mathtt{2569/38}&\mathtt{3589/x}&\mathtt{6/{-}}&\mathtt{17x/{-}}&\mathtt{6x/{-}}\\
+ C & & &\mathtt{56/{-}}&\mathtt{589/0}&\mathtt{267/{-}}&\mathtt{69/{-}}\\
+ D & & & &\mathtt{3478/29}&\mathtt{49x/1}&\mathtt{459x/{-}}\\
+ E & & & & &\mathtt{38/{-}}&\mathtt{237/15}\\
+ F & & & & & &\mathtt{56/38}
+\end{array}
+\]
+For example, the $AA$ entry has the constant term from the empty walk.
+A three-step return to class $A$ uses an edge within its four neighbouring
+classes. The edges of types $BF,DE,DF,EE$ give the displacements
+$\pm3,\pm2,\pm1,\pm5$, respectively. There is no contribution of
+length one or two, so precisely $4$ and $7$ are missing.
+Each full row contains four coefficients equal to two.
+Thus every starting vertex gives exactly four pairs, for $66\cdot4=264$
+pairs in all. Each displayed hexagon gives six pairs by starting at
+each of its vertices and taking the two arcs to the opposite vertex.
+All $44\cdot6=264$ pairs are distinct since the union of the two
+arcs recovers the cycle and the start is specified.
+Any further simple cycle of length three to six gives an additional
+pair by splitting the cycle into two arcs whose lengths differ by
+at most one. This exhausts the pairs and proves the upper bound.
+
+For the lower bound, each vertex of an $\egr(n,4,6,2)$ graph lies on
+$4\cdot2/2=4$ hexagons, so there are $2n/3$ hexagons and $3\mid n$.
+From any vertex, the $1+4+12$ nonbacktracking walks of lengths at most
+two end at distinct vertices, and the $36$ of length three end at
+distance three, by girth. Two different length-three paths to the same
+vertex are internally disjoint, since otherwise their union contains
+a shorter cycle. Their unordered pairs correspond to the four
+hexagons through the initial vertex. \phantomsection\label{def:d10}As $r-1\le\binom r2$ for every
+positive multiplicity $r$, there are at least $36-4=32$ vertices at
+distance three. Thus $n\ge49$ and divisibility gives $n\ge51$.
+\end{proof}
+
+\section{All larger admissible orders for two hexagons per edge}\label{sec:s6209}
+
+\begin{theorem}
+For every integer $n\ge66$ there is a connected $\egr(n,4,6,2)$ graph
+if and only if $3\mid n$.
+\end{theorem}
+\begin{proof}
+Necessity and the case $n=66$ follow from the first proof.
+\leavevmode\phantomsection\label{def:d11}Write $n=3m$ with $m\ge23$. Take classes $A,B,C$ indexed modulo $m$,
+with the same convention for shifts as before. Use the entries
+\[
+ AB:0,\quad AB:b,\quad AC:0,\quad AC:c,\quad BB:p,\quad CC:q.
+\]
+\leavevmode\phantomsection\label{def:d12}Take $(b,c,p,q)=(11,5,2,1)$ except in the four rows below.
+\[
+\begin{array}{c|rrrr}
+ m&b&c&p&q\\\hline
+24&4&7&9&1\\
+26&5&11&2&1\\
+27&11&6&2&1\\
+33&12&5&2&1
+\end{array}
+\]
+In each case $0<b,c,p,q<m/2$. Thus the graph is simple and
+$4$-regular. It is connected since $q=1$ and every vertex reaches
+the $C$ class. \phantomsection\label{def:d13}For $(L,s,r)=(B,b,p)$ and $(C,c,q)$ take the cycle
+\[
+ A_0,\ L_0,\ L_r,\ A_r,\ L_{r+s},\ L_s
+\]
+and all its translates. The four $L$ subscripts are distinct
+since $s\ne r$ and $0<r+s<m$. The two $A$ subscripts cannot be
+interchanged by a translation since $2r\ne0$ modulo $m$.
+Thus the cycles are distinct, and each of the six edge types again
+occurs twice in the two lists. There are $2m$ hexagons giving
+$12m$ pairs of walks.
+
+\leavevmode\phantomsection\label{def:d14}To see that there are no more pairs, set $D_j=t^j+t^{-j}$ in
+$\Z[t]/(t^m-1)$ for an integer $j$. \phantomsection\label{def:d15}The walk matrix $P$ for the
+three classes is given by the same polynomial in the new adjacency
+matrix $M$. Its upper triangle expands as follows.
+\begin{align*}
+ P_{AA}&=1+D_b+D_c+(2+D_b)D_p+(2+D_c)D_q,\\
+ P_{AB}&=(1+t^b)(D_b+D_c+D_p+D_{2p}),\\
+ P_{AC}&=(1+t^c)(D_b+D_c+D_q+D_{2q}),\\
+ P_{BB}&=1+D_b+D_p+D_{2p}+D_{3p}+2D_bD_p,\\
+ P_{BC}&=(1+t^{-b})(1+t^c)(1+D_p+D_q),\\
+ P_{CC}&=1+D_c+D_q+D_{2q}+D_{3q}+2D_cD_q .
+\end{align*}
+Treat each monomial of coefficient two as one term of weight two.
+It suffices that within each entry all the indicated terms have distinct
+exponents modulo $m$. There are then exactly four terms of weight two
+in each diagonal entry, and none elsewhere.
+
+Here are the arithmetic details. For the default shifts the table
+gives the number of distinct integer exponents and all positive
+differences between exponents of the same entry that are at least $23$.
+The last column gives the numbers of distinct residues after substituting
+the four exceptional rows in the order listed above.
+\[
+\begin{array}{c|c|l|c}
+ &\text{integer count}&\text{differences at least }23&
+ \text{exceptional counts}\\\hline
+ AA&17&24,26&17,17,17,17\\
+ AB&16&24,26,27,33&16,16,16,16\\
+ AC&16&27&16,16,16,16\\
+ BB&13&24,26&13,13,13,13\\
+ BC&20&\varnothing&20,20,20,20\\
+ CC&13&\varnothing&13,13,13,13
+\end{array}
+\]
+For example, the default $AB$ exponents form
+$\{\pm11,\pm5,\pm2,\pm4\}$ and its translate by $11$.
+All differences in the table are less than $2\cdot23$, so the only
+possible divisors $m\ge23$ are the differences themselves.
+The exceptional counts equal the full term counts. Hence the number
+of pairs is $3m\cdot4=12m$, exhausted by the listed hexagons.
+The splitting argument from the first proof finishes the result.
+\end{proof}
+
+\section{Three hexagons per edge}\label{sec:s9259}
+Here we separate walks of length three from shorter walks. This lets us recover the hexagons through a particular edge without listing them in advance.
+
+\begin{theorem}\label{thm:main}
+There exists a connected simple undirected graph on 56 vertices in
+which every vertex has degree four, the girth is six, and every edge
+lies on exactly three distinct cycles of length six.
+\end{theorem}
+\begin{proof}
+\leavevmode\phantomsection\label{def:d16}Take vertices $(i,x)$ with $0\le i\le6$ and $x\in\Z/8\Z$.
+For each row $(i,j,d)$ of the following two blocks and each $x$,
+join $(i,x)$ to $(j,x+d)$. The last three entries in each block give the vertices
+opposite $(i,0)$ on hexagons through the indicated edge at $x=0$.
+\leavevmode\phantomsection\label{def:d17}Here the two digits $ab$ denote the vertex $(a,b)$.
+\[
+\begin{array}{ccc|ccc@{\qquad\qquad}ccc|ccc}
+ i&j&d&\multicolumn{3}{c}{\text{opposites}}&
+ i&j&d&\multicolumn{3}{c}{\text{opposites}}\\ \hline
+0&1&0&04&31&56 & 2&5&0&31&47&57\\
+0&1&7&16&31&62 & 3&4&3&27&36&63\\
+0&2&0&04&62&66 & 3&6&0&27&32&40\\
+0&3&0&16&56&66 & 4&5&6&30&44&57\\
+1&2&4&02&14&65 & 4&6&3&21&25&44\\
+1&4&0&51&60&65 & 5&6&1&41&44&54\\
+2&3&6&15&43&57 & 5&6&2&02&17&21
+\end{array}
+\]
+Every row gives a perfect matching between two distinct fibres.
+The shifts for a repeated pair differ, and each fibre appears four
+times. Thus the graph is simple and quartic. The zero shifts connect
+all seven fibres at a fixed coordinate. The two matchings between
+fibres 0 and 1 allow a change of coordinate by one, so the graph is
+connected. Translation of all coordinates by the same residue is an
+automorphism.
+
+\leavevmode\phantomsection\label{def:d18}Let $A$ be its adjacency matrix and $I$ the identity. Put
+\[
+ S=I+A+(A^2-4I),\qquad T=A^3-7A.
+\]
+The entries of $S$ count nonbacktracking walks of lengths zero through
+two together, and those of $T$ count such walks of length three.
+Indeed there are four immediate returns of length two at a vertex.
+For length three, either of the two possible reversals contributes
+$4A$ and their intersection contributes $A$.
+
+The following array gives the entries in row $(i,0)$ for columns
+$(j,r)$, $r\in\Z/8\Z$. \phantomsection\label{def:d19}In each cell $S/T$, a digit $r$ appears
+once per walk in the indicated matrix. Below the diagonal transpose
+the cell and negate all residues modulo eight, by symmetry and
+translation. The entries follow by adding the shifts along walks,
+negating shifts on backward steps. Explicitly, for any matrix $M$
+here, the row of $MA$ is obtained by replacing each occurrence of
+$(j,r)$ in the row of $M$ by its four neighbours. This gives
+$S$ from $A$ and $T=SA-S-3A-3I$ from $S$.
+\[
+\setlength{\arraycolsep}{3pt}
+\scriptsize
+\begin{array}{c|ccccccc}
+i\backslash j&0&1&2&3&4&5&6\\ \hline
+0 & 017/234456 & 047/1366 & 0234/17 & 06/112457 & 037/1245 & 0/12345667 & 0/122366 \\
+1 &  & 017/3445 & 014/233567 & 0125/3467 & 0/134567 & 46/0112 & 3/00125567 \\
+2 &  &  & 0/234456 & 06/112457 & 124/033677 & 0/124577 & 126/0457 \\
+3 &  &  &  & 0/2266 & 35/001467 & 1267/0345 & 06/123347 \\
+4 &  &  &  &  & 0/234456 & 126/344577 & 0357/24 \\
+5 &  &  &  &  &  & 017/3445 & 125/0367 \\
+6 &  &  &  &  &  &  & 017/234456
+\end{array}
+\]
+For example, from $00$ the four neighbours are $10,17,20,30$.
+Their neighbours other than $00$ are respectively
+$\{01,24,40\}$, $\{07,23,47\}$, $\{14,36,50\}$ and
+$\{22,43,60\}$, giving the first row of $S$.
+
+No digit repeats on the left of a cell, so there is no triangle
+or quadrangle. The two sides of each cell are disjoint, excluding a
+pentagon by its arcs of lengths two and three. Every walk counted by
+$T$ is therefore a shortest path. Two distinct such paths with common
+endpoints are internally disjoint, since otherwise their union contains
+a shorter cycle. Each repeated digit on the right occurs exactly twice.
+It therefore specifies exactly one hexagon through the root.
+
+\leavevmode\phantomsection\label{def:d20}For an edge from $u=(i,0)$ to $v=(j,d)$, the set of opposite vertices is
+\[
+ \{z:T_{uz}=2,\ S_{vz}=1\}.
+\]
+In fact $z$ is at distance three from $u$, so $S_{vz}=1$ means that
+$v$ is at distance two from $z$. The unique two-step path from $v$
+extends the indicated edge to one of the two paths from $u$ to $z$.
+Conversely each hexagon through this edge supplies such a $z$.
+Intersecting the repeated digits for $u$ with the left digits for
+fibre $j$ translated by $d$ gives the first table. For instance, the
+repetitions for $00$ are $04,16,31,56,62,66$, of which $04,31,56$
+lie within two steps of $10$. Every row has three opposites.
+Translation covers every edge, proving the assertion.
+\end{proof}
+
+\paragraph{Automorphisms.}
+The full automorphism group consists of the eight translations.
+Indeed, for two distinct neighbours $v,w$ of $u$, their edges at $u$
+lie together on as many hexagons as there are $z$ with
+$T_{uz}=2$ and $S_{vz}=S_{wz}=1$. The walk table gives six ones
+for the six unordered pairs at every vertex outside fibre 5.
+At $50$, taking the neighbours in order $20,42,61,62$, the counts
+in lexicographic order of pairs are $0,2,1,1,2,0$. Thus fibre 5
+is invariant. Give its vertices colour 3 and each remaining vertex
+the number of its neighbours in fibre 5. In fibre order the colours
+are $0,0,1,0,1,3,2$. The sorted neighbour colours for fibres $0,1,3$
+are $0001,0011,0112$ respectively, and those for fibres $2,4$ are
+$0003,0023$. Thus every fibre is invariant.
+
+Following the unique matchings around fibres $2,3,4,1,2$ gives
+$x\mapsto x+6+3+0+4=x+5$ modulo eight. The induced permutation on
+fibre 2 commutes with this eight-cycle, so its value at zero determines
+its value at every multiple of five, making it a translation.
+The pairs of fibres joined by just one matching connect all seven
+fibres. Commuting with these bijections forces the same translation
+on each fibre.
+
+\section{A lower bound and connected covers}\label{sec:s14931}
+\begin{proposition}\label{prop:bound}
+A quartic graph of girth six with six hexagons through each vertex has
+at least 47 vertices. If bipartite, it has at least 68.
+\end{proposition}
+\begin{proof}
+Fix a root. The levels at distances zero through two have sizes
+$1,4,12$ by girth. Each of the $4\cdot3^2=36$ nonbacktracking walks of
+length three ends at distance three. \phantomsection\label{def:d21}For each endpoint $z$ let $m_z$
+be its multiplicity. Unordered pairs of these paths with the same
+endpoint correspond bijectively to hexagons through the root.
+Consequently
+\[
+ \sum_z m_z=36,\qquad \sum_z\binom{m_z}{2}=6,\qquad
+ \sum_z 1=30+\sum_z\binom{m_z-1}{2}\ge30.
+\]
+The first four levels contain at least 47 vertices. In a bipartite
+component the two odd levels contain at least 34 vertices, and
+counting edges from the two parts gives equal part sizes.
+\end{proof}
+
+\begin{proposition}\label{prop:cover}
+\leavevmode\phantomsection\label{def:d22}If a connected $\egr(n,k,g,\lambda)$ graph exists and
+$k\lambda\le g(k-2)$, then a connected $\egr(tn,k,g,\lambda)$
+graph exists for every positive integer $t$.
+\end{proposition}
+\begin{proof}
+Orient each edge arbitrarily. Assign zero to the edges of a spanning
+tree and one rational variable to each remaining edge. For every
+cycle of length $g$ impose the homogeneous equation that the sum of
+the labels around it, with reversed signs for backward traversal,
+vanishes. There are $nk/2-n+1$ variables and $nk\lambda/(2g)$
+equations by incidence counting. The former number is strictly
+larger. Scale a nonzero rational solution to an integer one with
+greatest common divisor one.
+
+\leavevmode\phantomsection\label{def:d23}Replace each vertex $u$ by $(u,x)$ for $x\in\Z/t\Z$, lifting an
+oriented edge $uv$ of label $a$ to the edges
+$(u,x)(v,x+a)$. This simple graph is locally bijective over the
+original graph. The tree connects every fixed layer and the labels
+generate $\Z/t\Z$, giving connectedness. A cycle projects to a
+closed nonbacktracking walk, which contains a cycle of no greater
+length. At length $g$ this projection must itself be a cycle of
+length $g$. Conversely every such base cycle lifts through any
+specified lift of one of its edges to a unique cycle, since its
+signed sum is zero and its vertices are distinct. This preserves
+both girth and the number of shortest cycles through each edge.
+\end{proof}
+
+For $(k,g,\lambda)=(4,6,3)$ equality holds in the parameter condition.
+Theorem~\ref{thm:main} thus gives connected examples of order $56t$.
+The minimum satisfies $47\le n(4,6,3)\le56$.
+
+
+\section{Open problems}\label{sec:s17480}
+What are the exact values of $n(4,6,2)$ and $n(4,6,3)$? In the former case the orders below $66$ still allowed by the path count are $51,54,57,60,63$. In the latter case, is there a connected example of every sufficiently large order?
+
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the programs and edge lists in \texttt{code/} will be available at \url{https://github.com/yspennstate/quartic-hexagon-graphs}. The files \texttt{code/EDGES.txt} and \texttt{code/graph.txt} list the edges at orders $66$ and $56$, respectively. The programs check short walks and cycles. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\endgroup
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments, the first draft and the final text. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{E} G. Exoo, J. Goedgebeur, J. Jooken, L. Stubbe and
+T. Van den Eede, \emph{New small regular graphs of given girth:
+the cage problem and beyond}, arXiv:2511.07247v3.
+\bibitem{GJ} J. Goedgebeur and J. Jooken, \emph{Exhaustive generation
+of edge-girth-regular graphs}, arXiv:2401.08271.
+\bibitem{JJP} R. Jajcay, J. Jooken and I. Porups\'anszki,
+\emph{On vertex-girth-regular graphs: (Non-)existence, bounds and
+enumeration}, arXiv:2408.14557.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.245\linewidth}>{\raggedright\arraybackslash}p{.505\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$\egr(n,k,g,\lambda)$ & Edge-girth-regular graph of order $n$, degree $k$, girth $g$ and edge multiplicity $\lambda$. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d1]{p.~\pageref*{def:d1}}}\\[4pt]
+$n(k,g,\lambda)$ & Least possible order at the given parameters. & \hyperref[sec:s0]{\S\ref*{sec:s0}} & \mbox{\hyperref[def:d2]{p.~\pageref*{def:d2}}}\\[4pt]
+$X_i,X,i,\Z/11\Z$ & Vertex, class, cyclic coordinate and residue group at order $66$. & \hyperref[sec:s1301]{\S\ref*{sec:s1301}} & \mbox{\hyperref[def:d3]{p.~\pageref*{def:d3}}}\\[4pt]
+$XY:s,Y,s$ & Edge family, second class and shift. & \hyperref[sec:s1301]{\S\ref*{sec:s1301}} & \mbox{\hyperref[def:d4]{p.~\pageref*{def:d4}}}\\[4pt]
+$R,t,M_{XY}$ & Cyclic polynomial ring, variable and entry of the adjacency matrix with shifts. & \hyperref[sec:s1301]{\S\ref*{sec:s1301}} & \mbox{\hyperref[def:d5]{p.~\pageref*{def:d5}}}\\[4pt]
+$M^j,j$ & Walk counts and walk length. & \hyperref[sec:s1301]{\S\ref*{sec:s1301}} & \mbox{\hyperref[def:d6]{p.~\pageref*{def:d6}}}\\[4pt]
+$I$ & Identity matrix on the classes. & \hyperref[sec:s1301]{\S\ref*{sec:s1301}} & \mbox{\hyperref[def:d7]{p.~\pageref*{def:d7}}}\\[4pt]
+$P$ & Walk matrix through length three without immediate reversals. & \hyperref[sec:s1301]{\S\ref*{sec:s1301}} & \mbox{\hyperref[def:d8]{p.~\pageref*{def:d8}}}\\[4pt]
+$U/V$ & Missing and doubled residues in a cell of the walk table. & \hyperref[sec:s1301]{\S\ref*{sec:s1301}} & \mbox{\hyperref[def:d9]{p.~\pageref*{def:d9}}}\\[4pt]
+$r$ & Positive path multiplicity at a distance-three endpoint. & \hyperref[sec:s1301]{\S\ref*{sec:s1301}} & \mbox{\hyperref[def:d10]{p.~\pageref*{def:d10}}}\\[4pt]
+$n,m,A,B,C$ & Order, modulus and three classes in the larger construction. & \hyperref[sec:s6209]{\S\ref*{sec:s6209}} & \mbox{\hyperref[def:d11]{p.~\pageref*{def:d11}}}\\[4pt]
+$b,c,p,q$ & Shifts for the three-class construction. & \hyperref[sec:s6209]{\S\ref*{sec:s6209}} & \mbox{\hyperref[def:d12]{p.~\pageref*{def:d12}}}\\[4pt]
+$L,s,r$ & Chosen outer class, attachment shift and internal shift. & \hyperref[sec:s6209]{\S\ref*{sec:s6209}} & \mbox{\hyperref[def:d13]{p.~\pageref*{def:d13}}}\\[4pt]
+$D_j,t,j$ & Symmetric pair of monomials in the cyclic ring with exponent index. & \hyperref[sec:s6209]{\S\ref*{sec:s6209}} & \mbox{\hyperref[def:d14]{p.~\pageref*{def:d14}}}\\[4pt]
+$P,M$ & Short walk and adjacency matrices for three classes. & \hyperref[sec:s6209]{\S\ref*{sec:s6209}} & \mbox{\hyperref[def:d15]{p.~\pageref*{def:d15}}}\\[4pt]
+$i,x,j,d$ & Fibre, coordinate, second fibre and matching shift modulo eight. & \hyperref[sec:s9259]{\S\ref*{sec:s9259}} & \mbox{\hyperref[def:d16]{p.~\pageref*{def:d16}}}\\[4pt]
+$ab$ & Vertex in fibre $a$ at coordinate $b$. & \hyperref[sec:s9259]{\S\ref*{sec:s9259}} & \mbox{\hyperref[def:d17]{p.~\pageref*{def:d17}}}\\[4pt]
+$A,I,S,T$ & Adjacency, identity and nonbacktracking counts through length two and at length three. & \hyperref[sec:s9259]{\S\ref*{sec:s9259}} & \mbox{\hyperref[def:d18]{p.~\pageref*{def:d18}}}\\[4pt]
+$S/T,r$ & Walk counts by coordinate residue for the two length ranges. & \hyperref[sec:s9259]{\S\ref*{sec:s9259}} & \mbox{\hyperref[def:d19]{p.~\pageref*{def:d19}}}\\[4pt]
+$u,v,z$ & Edge endpoints and possible opposite vertex. & \hyperref[sec:s9259]{\S\ref*{sec:s9259}} & \mbox{\hyperref[def:d20]{p.~\pageref*{def:d20}}}\\[4pt]
+$z,m_z$ & Vertex at distance three and its path multiplicity. & \hyperref[sec:s14931]{\S\ref*{sec:s14931}} & \mbox{\hyperref[def:d21]{p.~\pageref*{def:d21}}}\\[4pt]
+$n,k,g,\lambda,t$ & Base order, degree, girth, multiplicity and number of sheets. & \hyperref[sec:s14931]{\S\ref*{sec:s14931}} & \mbox{\hyperref[def:d22]{p.~\pageref*{def:d22}}}\\[4pt]
+$u,x,v,a$ & Vertex, sheet coordinate, next vertex and signed edge label. & \hyperref[sec:s14931]{\S\ref*{sec:s14931}} & \mbox{\hyperref[def:d23]{p.~\pageref*{def:d23}}}\\[4pt]
+\bottomrule
+\end{longtable}
+\end{document}
